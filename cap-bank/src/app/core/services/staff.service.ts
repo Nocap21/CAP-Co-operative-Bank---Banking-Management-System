@@ -4,9 +4,9 @@ import { Result, Role, Staff } from '../models';
 import { fail, nowIso, ok, uid } from '../utils';
 
 const SEED: Staff[] = [
-  { id: 'st-admin', name: 'Rahul Magdum', username: 'admin', password: 'admin123', role: 'ADMIN', active: true, createdOn: nowIso() },
+  { id: 'st-admin', name: 'Vedant Jain', username: 'admin', password: 'admin123', role: 'ADMIN', active: true, createdOn: nowIso() },
   { id: 'st-manager', name: 'Harsh  Jain', username: 'manager', password: 'manager123', role: 'MANAGER', active: true, createdOn: nowIso() },
-  { id: 'st-teller', name: 'Vedant Jain', username: 'teller', password: 'teller123', role: 'TELLER', active: true, createdOn: nowIso() },
+  { id: 'st-teller', name: 'Rahul Magdum', username: 'teller', password: 'teller123', role: 'TELLER', active: true, createdOn: nowIso() },
 ];
 
 @Injectable({ providedIn: 'root' })
