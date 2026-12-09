@@ -1,0 +1,7 @@
+.legend { display: flex; gap: 16px; font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.chart { display: flex; gap: 10px; align-items: flex-end; height: 190px; }
+.group { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.bars { display: flex; gap: 4px; align-items: flex-end; height: calc(100% - 22px); width: 100%; justify-content: center; }
+.bar { width: 40%; max-width: 28px; min-height: 2px; border-radius: 4px 4px 0 0; transition: height .3s; }
+.lab { font-size: .72rem; color: var(--muted); margin-top: 6px; height: 16px; }

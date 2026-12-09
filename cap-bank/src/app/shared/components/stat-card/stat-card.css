@@ -1,0 +1,11 @@
+.stat { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; height: 100%; }
+.icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; background: var(--tone-bg); flex: none; }
+.body { display: flex; flex-direction: column; min-width: 0; }
+.label { color: var(--muted); font-size: .8rem; }
+.value { font-size: 1.35rem; line-height: 1.25; }
+.hint { color: var(--muted); font-size: .76rem; }
+[data-tone='green'] { --tone-bg: #e2f4ec; }
+[data-tone='blue'] { --tone-bg: #e3edfb; }
+[data-tone='amber'] { --tone-bg: #fdf0d5; }
+[data-tone='red'] { --tone-bg: #fbe5e3; }
+[data-tone='purple'] { --tone-bg: #eee6fa; }

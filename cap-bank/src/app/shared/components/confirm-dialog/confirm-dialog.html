@@ -1,0 +1,9 @@
+<app-modal [open]="!!confirm.state()" [title]="confirm.state()?.title ?? ''" (closed)="confirm.answer(false)">
+  <p class="msg">{{ confirm.state()?.message }}</p>
+  <ng-container footer>
+    <button type="button" class="btn ghost" (click)="confirm.answer(false)">Cancel</button>
+    <button type="button" class="btn" [class.danger]="confirm.state()?.danger" (click)="confirm.answer(true)">
+      {{ confirm.state()?.confirmText ?? 'Confirm' }}
+    </button>
+  </ng-container>
+</app-modal>

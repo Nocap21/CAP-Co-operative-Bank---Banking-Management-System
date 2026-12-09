@@ -1,0 +1,37 @@
+<app-page-header title="Counter" subtitle="Cash deposits, withdrawals and transfers" />
+
+<div class="card narrow">
+  <div class="tabs" role="tablist">
+    @for (t of tabs; track t.key) {
+      <button type="button" class="tab" role="tab" [class.active]="tab() === t.key" (click)="setTab(t.key)">{{ t.label }}</button>
+    }
+  </div>
+
+  <div class="stack">
+    <app-account-lookup [label]="tab() === 'transfer' ? 'From account' : 'Account'" [(value)]="fromId" />
+
+    @if (tab() === 'transfer') {
+      <app-account-lookup label="To account" [excludeId]="fromId()" [(value)]="toId" />
+    }
+
+    <app-form-field label="Amount (₹)" [required]="true" [hint]="tab() === 'deposit' ? '' : limitNote()">
+      <input type="number" min="1" step="0.01" [value]="amount()" (input)="amount.set($any($event.target).value)" />
+    </app-form-field>
+
+    <app-form-field label="Narration (optional)">
+      <input type="text" maxlength="60" [value]="narration()" (input)="narration.set($any($event.target).value)" />
+    </app-form-field>
+
+    @if (error()) { <div class="alert error">{{ error() }}</div> }
+    <button type="button" class="btn" (click)="submit()">
+      {{ tab() === 'deposit' ? 'Deposit' : tab() === 'withdraw' ? 'Withdraw' : 'Transfer' }}
+    </button>
+  </div>
+</div>
+
+<app-modal [open]="!!receipt()" title="Transaction successful" (closed)="receipt.set(null)">
+  @if (receipt(); as r) { <app-txn-receipt [txn]="r" /> }
+  <ng-container footer>
+    <button type="button" class="btn" (click)="receipt.set(null)">Done</button>
+  </ng-container>
+</app-modal>

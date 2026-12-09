@@ -1,0 +1,31 @@
+<div class="calc">
+  <div class="inputs">
+    <div class="presets">
+      <span>Use bank rate:</span>
+      @for (t of loanTypes; track t) {
+        <button type="button" class="chip" (click)="rate.set(settings().loanRates[t])">{{ typeLabel[t] }} {{ settings().loanRates[t] }}%</button>
+      }
+    </div>
+
+    <label>Loan amount (₹)
+      <input type="number" min="1000" step="1000" [value]="principal()" (input)="setNum('principal', $any($event.target).value)" />
+      <input type="range" min="10000" max="5000000" step="10000" [value]="principal()" (input)="setNum('principal', $any($event.target).value)" />
+    </label>
+    <label>Interest rate (% per year)
+      <input type="number" min="0" max="40" step="0.05" [value]="rate()" (input)="setNum('rate', $any($event.target).value)" />
+      <input type="range" min="1" max="30" step="0.25" [value]="rate()" (input)="setNum('rate', $any($event.target).value)" />
+    </label>
+    <label>Tenure (months)
+      <input type="number" min="1" max="360" step="1" [value]="months()" (input)="setNum('months', $any($event.target).value)" />
+      <input type="range" min="6" max="360" step="6" [value]="months()" (input)="setNum('months', $any($event.target).value)" />
+    </label>
+  </div>
+
+  <div class="result">
+    <span class="k">Monthly EMI</span>
+    <strong class="emi">{{ emi() | currency: 'INR' }}</strong>
+    <div class="split" aria-hidden="true"><i [style.width.%]="principalPct()"></i></div>
+    <div class="legend"><span><b class="p"></b>Principal {{ principal() | currency: 'INR' }}</span><span><b class="i"></b>Interest {{ interest() | currency: 'INR' }}</span></div>
+    <div class="line"><span>Total payable</span><strong>{{ total() | currency: 'INR' }}</strong></div>
+  </div>
+</div>

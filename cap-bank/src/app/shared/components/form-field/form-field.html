@@ -1,0 +1,9 @@
+<label class="field">
+  <span class="lbl">{{ label() }}@if (required()) { <i>*</i> }</span>
+  <ng-content />
+  @if (error()) {
+    <small class="err">{{ error() }}</small>
+  } @else if (hint()) {
+    <small class="hint">{{ hint() }}</small>
+  }
+</label>

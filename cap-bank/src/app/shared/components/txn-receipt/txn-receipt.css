@@ -1,0 +1,10 @@
+.receipt { border: 1px dashed var(--border); border-radius: 10px; padding: 18px; background: #fff; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.head span { color: var(--muted); font-size: .8rem; }
+h3 { margin: 10px 0 0; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 16px 0 8px; font-size: .9rem; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 600; }
+.amt { font-size: 1.1rem; color: var(--primary); }
+.foot { text-align: center; color: var(--muted); font-size: .75rem; margin: 10px 0 0; }
+.actions { margin-top: 14px; text-align: center; }

@@ -1,0 +1,12 @@
+<app-page-header title="Loans" subtitle="Applications, approvals and running loans">
+  <a class="btn ghost" routerLink="/loan-calculator">EMI calculator</a>
+  <a class="btn" routerLink="/loans/new">+ New application</a>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="rows()" [clickable]="true" exportName="loans" (rowClick)="open($event)">
+  <div toolbar class="chips">
+    @for (s of statuses; track s) {
+      <button type="button" class="chip-btn" [class.active]="status() === s" (click)="status.set(s)">{{ s }} ({{ count(s) }})</button>
+    }
+  </div>
+</app-data-table>

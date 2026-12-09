@@ -1,0 +1,44 @@
+<app-page-header title="Reports" subtitle="Branch position, member holdings and loan book" />
+
+<div class="tabs" role="tablist">
+  @for (t of tabs; track t.key) {
+    <button type="button" class="tab" role="tab" [class.active]="tab() === t.key" (click)="tab.set(t.key)">{{ t.label }}</button>
+  }
+</div>
+
+@switch (tab()) {
+  @case ('summary') {
+    <section class="grid cols-2">
+      <div class="card">
+        <h2>Deposits by account type</h2>
+        <table class="plain">
+          <thead><tr><th>Type</th><th class="r">Accounts</th><th class="r">Balance</th></tr></thead>
+          <tbody>
+            @for (r of byAccountType(); track r.label) {
+              <tr><td>{{ r.label }}</td><td class="r">{{ r.count }}</td><td class="r">{{ r.balance | currency: 'INR' }}</td></tr>
+            }
+            <tr class="sum"><td>Fixed deposits</td><td class="r">{{ fdSummary().count }}</td><td class="r">{{ fdSummary().principal | currency: 'INR' }}</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Fixed deposits mature to {{ fdSummary().maturity | currency: 'INR' }} in total.</p>
+      </div>
+      <div class="card">
+        <h2>Loans by status</h2>
+        <table class="plain">
+          <thead><tr><th>Status</th><th class="r">Count</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            @for (r of byLoanStatus(); track r.label) {
+              <tr><td>{{ r.label }}</td><td class="r">{{ r.count }}</td><td class="r">{{ r.amount | currency: 'INR' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+  @case ('holdings') {
+    <app-data-table [columns]="holdingCols" [rows]="holdings()" exportName="member-holdings" />
+  }
+  @case ('loans') {
+    <app-data-table [columns]="loanCols" [rows]="loanBook()" exportName="loan-book" emptyText="No active loans." />
+  }
+}

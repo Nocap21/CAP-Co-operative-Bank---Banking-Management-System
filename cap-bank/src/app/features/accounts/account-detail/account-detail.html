@@ -1,0 +1,67 @@
+@if (account(); as a) {
+  <app-page-header [title]="a.accountNo" [subtitle]="typeLabel[a.type] + ' account'">
+    <app-status-badge [value]="a.status" />
+    @if (a.status !== 'CLOSED') {
+      <button type="button" class="btn" (click)="goCounter('deposit')">Deposit</button>
+      @if (a.type !== 'RD') { <button type="button" class="btn ghost" (click)="goCounter('withdraw')">Withdraw</button> }
+    }
+    @if (auth.isSupervisor() && a.status !== 'CLOSED') {
+      <button type="button" class="btn outline-danger" (click)="toggleFreeze()">{{ a.status === 'ACTIVE' ? 'Freeze' : 'Unfreeze' }}</button>
+      @if (a.status === 'ACTIVE') { <button type="button" class="btn outline-danger" (click)="startClose()">Close account</button> }
+    }
+  </app-page-header>
+
+  <section class="grid cols-2">
+    <div class="card balance">
+      <span class="muted">Available balance</span>
+      <div class="big">{{ a.balance | currency: 'INR' }}</div>
+      @if (settings().minBalance[a.type] > 0) {
+        <small class="muted">Minimum balance {{ settings().minBalance[a.type] | currency: 'INR' : 'symbol' : '1.0-0' }}</small>
+      }
+    </div>
+    <div class="card">
+      <dl class="kv">
+        <dt>Holder</dt>
+        <dd>@if (member(); as m) { <a [routerLink]="['/members', m.id]">{{ m.name }}</a> ({{ m.memberNo }}) }</dd>
+        <dt>Opened</dt><dd>{{ a.openedOn | date: 'dd MMM yyyy' }}</dd>
+        @if (a.rdInstallment) { <dt>Installment</dt><dd>{{ a.rdInstallment | currency: 'INR' }} / month</dd> }
+        <dt>IFSC</dt><dd>{{ settings().ifsc }}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="row between head">
+    <h2>Passbook</h2>
+    <button type="button" class="btn small ghost" (click)="print()">🖨 Print passbook</button>
+  </div>
+  <div class="printable">
+    <div class="print-head">
+      <strong>{{ settings().bankName }}</strong> · {{ a.accountNo }} · {{ member()?.name }}
+    </div>
+    <app-data-table [columns]="columns" [rows]="txns()" [pageSize]="15" exportName="passbook-{{ a.accountNo }}" emptyText="No transactions yet." />
+  </div>
+
+  <app-modal [open]="closeOpen()" title="Close account" (closed)="closeOpen.set(false)">
+    @if (a.balance > 0) {
+      <p>This account holds <strong>{{ a.balance | currency: 'INR' }}</strong>. Choose where to move the balance.</p>
+      @if (payoutOptions().length) {
+        <select [value]="payoutId()" (change)="payoutId.set($any($event.target).value)">
+          @for (p of payoutOptions(); track p.id) { <option [value]="p.id">{{ p.accountNo }} · {{ typeLabel[p.type] }}</option> }
+        </select>
+      } @else {
+        <div class="alert error">This member has no other active account to receive the balance.</div>
+      }
+    } @else {
+      <p>The account has no balance and will be closed permanently.</p>
+    }
+    @if (closeError()) { <div class="alert error">{{ closeError() }}</div> }
+    <ng-container footer>
+      <button type="button" class="btn ghost" (click)="closeOpen.set(false)">Cancel</button>
+      <button type="button" class="btn danger" (click)="doClose()">Close account</button>
+    </ng-container>
+  </app-modal>
+} @else {
+  <app-empty-state icon="🔍" title="Account not found">
+    <a class="btn" routerLink="/accounts">Back to accounts</a>
+  </app-empty-state>
+}

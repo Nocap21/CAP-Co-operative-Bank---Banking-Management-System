@@ -1,0 +1,32 @@
+<div class="lookup">
+  <span class="lbl">{{ label() }}</span>
+  @if (selected(); as a) {
+    <div class="picked">
+      <div>
+        <strong>{{ holder() }}</strong>
+        <div class="meta">{{ a.accountNo }} · {{ typeLabel[a.type] }}</div>
+        <div class="bal">Balance {{ a.balance | currency: 'INR' }}</div>
+      </div>
+      <div class="side">
+        <app-status-badge [value]="a.status" />
+        <button type="button" class="btn small ghost" (click)="clear()">Change</button>
+      </div>
+    </div>
+  } @else {
+    <input type="text" [value]="query()" placeholder="Account no., member name or member no." (input)="onInput($any($event.target).value)" />
+    @if (matches().length) {
+      <ul class="results">
+        @for (m of matches(); track m.id) {
+          <li>
+            <button type="button" (click)="pick(m)">
+              <strong>{{ holderOf(m) }}</strong>
+              <span>{{ m.accountNo }} · {{ typeLabel[m.type] }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else if (query().trim().length >= 2) {
+      <small class="none">No matching account.</small>
+    }
+  }
+</div>

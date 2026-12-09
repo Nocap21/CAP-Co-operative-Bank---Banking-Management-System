@@ -1,0 +1,33 @@
+<div class="page">
+  <section class="brand">
+    <span class="logo">CAP</span>
+    <h1>CAP Co-operative Bank</h1>
+    <p>Banking Management System</p>
+    <ul>
+      <li>Member &amp; account management</li>
+      <li>Counter operations with receipts</li>
+      <li>Loans, fixed deposits &amp; reports</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Staff sign in</h2>
+      <app-form-field label="Username" [error]="err(form.controls.username)">
+        <input type="text" formControlName="username" autocomplete="username" />
+      </app-form-field>
+      <app-form-field label="Password" [error]="err(form.controls.password)">
+        <input type="password" formControlName="password" autocomplete="current-password" />
+      </app-form-field>
+      @if (error()) { <div class="alert error">{{ error() }}</div> }
+      <button class="btn full" type="submit">Sign in</button>
+    </form>
+
+    <div class="demo">
+      <span class="muted">Demo logins (click to fill):</span>
+      @for (d of demo; track d.user) {
+        <button type="button" class="chip-btn" (click)="fill(d.user, d.pass)">{{ d.role }}</button>
+      }
+    </div>
+  </section>
+</div>

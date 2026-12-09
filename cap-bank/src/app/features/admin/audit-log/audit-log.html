@@ -1,0 +1,2 @@
+<app-page-header title="Audit log" subtitle="Who did what, and when" />
+<app-data-table [columns]="columns" [rows]="audit.entries()" [pageSize]="15" exportName="audit-log" />

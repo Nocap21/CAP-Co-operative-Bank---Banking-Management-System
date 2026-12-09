@@ -1,0 +1,43 @@
+<app-page-header title="Staff" subtitle="Bank employees who can sign in to this system">
+  <button type="button" class="btn" (click)="openAdd()">+ Add staff</button>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="rows()" [clickable]="true" (rowClick)="select($event)" />
+
+<app-modal [open]="addOpen()" title="Add staff member" (closed)="addOpen.set(false)">
+  <form class="form" [formGroup]="form" novalidate>
+    <app-form-field label="Full name" [required]="true" [error]="err(form.controls.name)"><input type="text" formControlName="name" /></app-form-field>
+    <app-form-field label="Username" [required]="true" [error]="err(form.controls.username, { pattern: 'Letters, numbers . _ - only (min 3).' })"><input type="text" formControlName="username" autocomplete="off" /></app-form-field>
+    <app-form-field label="Role" [required]="true">
+      <select formControlName="role">@for (r of roles; track r) { <option [value]="r">{{ roleLabel[r] }}</option> }</select>
+    </app-form-field>
+    <app-form-field label="Temporary password" [required]="true" hint="At least 8 characters" [error]="err(form.controls.password)"><input type="password" formControlName="password" autocomplete="new-password" /></app-form-field>
+    @if (addError()) { <div class="alert error">{{ addError() }}</div> }
+  </form>
+  <ng-container footer>
+    <button type="button" class="btn ghost" (click)="addOpen.set(false)">Cancel</button>
+    <button type="button" class="btn" (click)="add()">Add staff</button>
+  </ng-container>
+</app-modal>
+
+<app-modal [open]="!!selected()" [title]="selected()?.name ?? ''" (closed)="selectedId.set(null)">
+  @if (selected(); as s) {
+    <dl class="kv">
+      <dt>Username</dt><dd>{{ s.username }}</dd>
+      <dt>Role</dt><dd>{{ roleLabel[s.role] }}</dd>
+      <dt>Status</dt><dd>{{ s.active ? 'Active' : 'Disabled' }}</dd>
+    </dl>
+    <div class="form reset">
+      <app-form-field label="Reset password" hint="Type a new password (min 8 characters)">
+        <input type="password" [value]="newPassword()" (input)="newPassword.set($any($event.target).value)" autocomplete="new-password" />
+      </app-form-field>
+      @if (manageError()) { <div class="alert error">{{ manageError() }}</div> }
+    </div>
+  }
+  <ng-container footer>
+    @if (!isSelf()) {
+      <button type="button" class="btn outline-danger" (click)="toggleActive()">{{ selected()?.active ? 'Disable account' : 'Enable account' }}</button>
+    }
+    <button type="button" class="btn" (click)="resetPassword()">Reset password</button>
+  </ng-container>
+</app-modal>

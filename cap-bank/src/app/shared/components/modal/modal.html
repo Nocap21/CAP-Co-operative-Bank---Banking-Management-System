@@ -1,0 +1,12 @@
+@if (open()) {
+  <div class="backdrop" (click)="closed.emit()">
+    <div class="dialog" [class.wide]="wide()" role="dialog" aria-modal="true" [attr.aria-label]="title()" (click)="$event.stopPropagation()">
+      <header>
+        <h2>{{ title() }}</h2>
+        <button type="button" class="x" aria-label="Close" (click)="closed.emit()">×</button>
+      </header>
+      <div class="body"><ng-content /></div>
+      <footer><ng-content select="[footer]" /></footer>
+    </div>
+  </div>
+}

@@ -1,0 +1,8 @@
+.plain { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.plain th { text-align: left; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 0; }
+.plain td { padding: 9px 0; border-top: 1px solid var(--border); }
+.r { text-align: right !important; }
+.pending-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.pending-row:first-of-type { border-top: 0; }
+section > .row { margin-bottom: 10px; }
+section > .row h2 { margin: 0; font-size: 1.05rem; }

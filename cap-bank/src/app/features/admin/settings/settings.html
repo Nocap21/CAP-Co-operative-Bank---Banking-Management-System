@@ -1,0 +1,55 @@
+<app-page-header title="Settings" subtitle="Interest rates, limits and bank details" />
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <section class="card">
+    <h2>Bank details</h2>
+    <div class="form-grid">
+      <app-form-field label="Bank name" [error]="err(form.controls.bankName)"><input type="text" formControlName="bankName" /></app-form-field>
+      <app-form-field label="Branch" [error]="err(form.controls.branch)"><input type="text" formControlName="branch" /></app-form-field>
+      <app-form-field label="IFSC" [error]="err(form.controls.ifsc)"><input type="text" formControlName="ifsc" /></app-form-field>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Loan interest rates (% per year)</h2>
+    <div class="form-grid" formGroupName="loanRates">
+      @for (t of loanTypes; track t) {
+        <app-form-field [label]="typeLabel[t]"><input type="number" step="0.05" [formControlName]="t" /></app-form-field>
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Deposit rates (% per year)</h2>
+    <div class="form-grid">
+      <app-form-field label="Savings account"><input type="number" step="0.05" formControlName="savingsRate" /></app-form-field>
+    </div>
+    <div class="form-grid sub" formGroupName="fdRates">
+      <app-form-field label="FD up to 12 months"><input type="number" step="0.05" formControlName="upTo12" /></app-form-field>
+      <app-form-field label="FD 13–36 months"><input type="number" step="0.05" formControlName="upTo36" /></app-form-field>
+      <app-form-field label="FD above 36 months"><input type="number" step="0.05" formControlName="above36" /></app-form-field>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Limits (₹)</h2>
+    <div class="form-grid" formGroupName="minBalance">
+      <app-form-field label="Min balance · Savings"><input type="number" formControlName="SAVINGS" /></app-form-field>
+      <app-form-field label="Min balance · Current"><input type="number" formControlName="CURRENT" /></app-form-field>
+      <app-form-field label="Min balance · RD"><input type="number" formControlName="RD" /></app-form-field>
+    </div>
+    <div class="form-grid sub">
+      <app-form-field label="Teller withdrawal / transfer limit" hint="Higher amounts need a Manager or Admin"><input type="number" formControlName="tellerWithdrawLimit" /></app-form-field>
+    </div>
+  </section>
+
+  <button class="btn" type="submit">Save settings</button>
+</form>
+
+<section class="card mt">
+  <h2>Month-end &amp; maintenance</h2>
+  <div class="row">
+    <button type="button" class="btn accent" (click)="postInterest()">Post monthly savings interest</button>
+    <button type="button" class="btn outline-danger" (click)="resetData()">Reset demo data</button>
+  </div>
+</section>

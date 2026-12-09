@@ -1,0 +1,18 @@
+<aside class="side" [class.open]="open()">
+  <a class="brand" routerLink="/dashboard" (click)="navigate.emit()">
+    <span class="logo">CAP</span>
+    <span class="name">Co-operative Bank<small>{{ settings().branch }}</small></span>
+  </a>
+  <nav>
+    @for (g of groups(); track g.title) {
+      <div class="group">
+        <span class="title">{{ g.title }}</span>
+        @for (i of g.items; track i.link) {
+          <a [routerLink]="i.link" routerLinkActive="active" (click)="navigate.emit()">
+            <span class="ico" aria-hidden="true">{{ i.icon }}</span>{{ i.label }}
+          </a>
+        }
+      </div>
+    }
+  </nav>
+</aside>

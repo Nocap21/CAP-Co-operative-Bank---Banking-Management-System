@@ -1,0 +1,30 @@
+<app-page-header title="Fixed deposits" subtitle="Term deposits with quarterly compounding">
+  <a class="btn" routerLink="/deposits/new">+ New fixed deposit</a>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="rows()" [clickable]="true" exportName="fixed-deposits" (rowClick)="selectedId.set($event.id)" />
+
+<app-modal [open]="!!selected()" [title]="selected()?.fdNo ?? ''" (closed)="selectedId.set(null)">
+  @if (selected(); as f) {
+    <dl class="kv">
+      <dt>Member</dt><dd>{{ memberName() }}</dd>
+      <dt>Principal</dt><dd>{{ f.principal | currency: 'INR' }}</dd>
+      <dt>Rate / tenure</dt><dd>{{ f.rate }}% · {{ f.tenureMonths }} months</dd>
+      <dt>Started</dt><dd>{{ f.startDate | date: 'dd MMM yyyy' }}</dd>
+      <dt>Matures</dt><dd>{{ f.maturityDate | date: 'dd MMM yyyy' }}</dd>
+      <dt>Maturity value</dt><dd><strong>{{ f.maturityAmount | currency: 'INR' }}</strong></dd>
+      <dt>Status</dt><dd><app-status-badge [value]="f.status" /></dd>
+      @if (f.status === 'ACTIVE') {
+        <dt>Payout if closed now</dt><dd><strong>{{ payout() | currency: 'INR' }}</strong> {{ matured() ? '(matured)' : '(premature, reduced rate)' }}</dd>
+      } @else {
+        <dt>Closed</dt><dd>{{ f.closedOn | date: 'dd MMM yyyy' }} · paid {{ f.payout | currency: 'INR' }}</dd>
+      }
+    </dl>
+  }
+  <ng-container footer>
+    <button type="button" class="btn ghost" (click)="selectedId.set(null)">Dismiss</button>
+    @if (selected()?.status === 'ACTIVE') {
+      <button type="button" class="btn" [class.danger]="!matured()" (click)="close()">{{ matured() ? 'Close matured FD' : 'Close prematurely' }}</button>
+    }
+  </ng-container>
+</app-modal>

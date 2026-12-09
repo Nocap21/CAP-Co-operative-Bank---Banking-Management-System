@@ -1,0 +1,12 @@
+<div class="layout">
+  <app-sidebar [open]="navOpen()" (navigate)="navOpen.set(false)" />
+  @if (navOpen()) {
+    <div class="scrim" (click)="navOpen.set(false)"></div>
+  }
+  <div class="main">
+    <app-topbar (menu)="navOpen.set(!navOpen())" />
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>
+<app-toast-container />
+<app-confirm-dialog />

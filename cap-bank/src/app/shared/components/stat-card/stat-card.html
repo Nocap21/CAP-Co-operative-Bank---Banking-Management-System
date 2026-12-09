@@ -1,0 +1,12 @@
+<div class="stat" [attr.data-tone]="tone()">
+  @if (icon()) {
+    <span class="icon" aria-hidden="true">{{ icon() }}</span>
+  }
+  <div class="body">
+    <span class="label">{{ label() }}</span>
+    <strong class="value">{{ value() }}</strong>
+    @if (hint()) {
+      <small class="hint">{{ hint() }}</small>
+    }
+  </div>
+</div>

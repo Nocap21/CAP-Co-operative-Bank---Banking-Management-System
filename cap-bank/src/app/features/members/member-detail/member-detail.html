@@ -1,0 +1,50 @@
+@if (member(); as m) {
+  <app-page-header [title]="m.name" [subtitle]="m.memberNo + ' · joined ' + (m.joinedOn | date: 'dd MMM yyyy')">
+    <app-status-badge [value]="m.status" />
+    <a class="btn ghost" [routerLink]="['/members', m.id, 'edit']">Edit</a>
+    @if (auth.isSupervisor()) {
+      <button type="button" class="btn outline-danger" (click)="toggleStatus()">{{ m.status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}</button>
+    }
+  </app-page-header>
+
+  <section class="grid cols-2">
+    <div class="card">
+      <h2>Personal &amp; contact</h2>
+      <dl class="kv">
+        <dt>Date of birth</dt><dd>{{ m.dob | date: 'dd MMM yyyy' }}</dd>
+        <dt>Gender</dt><dd>{{ m.gender }}</dd>
+        <dt>Mobile</dt><dd>{{ m.phone }}</dd>
+        <dt>Email</dt><dd>{{ m.email || '—' }}</dd>
+        <dt>Address</dt><dd>{{ m.address }}</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>KYC, nominee &amp; shares</h2>
+      <dl class="kv">
+        <dt>{{ m.idType }}</dt><dd>{{ m.idNumber }}</dd>
+        <dt>Nominee</dt><dd>{{ m.nomineeName }} ({{ m.nomineeRelation }})</dd>
+        <dt>Share capital</dt><dd>{{ m.shareCapital | currency: 'INR' }}</dd>
+        <dt>Total balance</dt><dd><strong>{{ totalBalance() | currency: 'INR' }}</strong></dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="row between head"><h2>Accounts</h2>
+    @if (m.status === 'ACTIVE') { <a class="btn small" [routerLink]="['/accounts/open']" [queryParams]="{ memberId: m.id }">+ Open account</a> }
+  </div>
+  <app-data-table [columns]="accountCols" [rows]="accounts()" [searchable]="false" [clickable]="true" emptyText="No accounts yet." (rowClick)="openAccount($event)" />
+
+  <div class="row between head"><h2>Loans</h2>
+    @if (m.status === 'ACTIVE') { <a class="btn small" [routerLink]="['/loans/new']" [queryParams]="{ memberId: m.id }">+ New loan</a> }
+  </div>
+  <app-data-table [columns]="loanCols" [rows]="loans()" [searchable]="false" [clickable]="true" emptyText="No loans." (rowClick)="openLoan($event)" />
+
+  <div class="row between head"><h2>Fixed deposits</h2>
+    @if (m.status === 'ACTIVE') { <a class="btn small" [routerLink]="['/deposits/new']" [queryParams]="{ memberId: m.id }">+ New FD</a> }
+  </div>
+  <app-data-table [columns]="fdCols" [rows]="fds()" [searchable]="false" emptyText="No fixed deposits." />
+} @else {
+  <app-empty-state icon="🔍" title="Member not found" message="The member may have been removed.">
+    <a class="btn" routerLink="/members">Back to members</a>
+  </app-empty-state>
+}

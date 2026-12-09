@@ -1,0 +1,18 @@
+<app-page-header title="Accounts" subtitle="Savings, Current and Recurring Deposit accounts">
+  <a class="btn" routerLink="/accounts/open">+ Open account</a>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="rows()" [clickable]="true" exportName="accounts" (rowClick)="open($event)">
+  <div toolbar class="filters">
+    <div class="chips">
+      @for (t of types; track t) {
+        <button type="button" class="chip-btn" [class.active]="type() === t" (click)="type.set(t)">{{ t }}</button>
+      }
+    </div>
+    <div class="chips">
+      @for (s of statuses; track s) {
+        <button type="button" class="chip-btn" [class.active]="status() === s" (click)="status.set(s)">{{ s }}</button>
+      }
+    </div>
+  </div>
+</app-data-table>

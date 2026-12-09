@@ -1,0 +1,11 @@
+.lookup { display: flex; flex-direction: column; gap: 5px; position: relative; }
+.lbl { font-size: .82rem; font-weight: 600; }
+.picked { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 1px solid var(--primary); background: #f0f7f3; border-radius: 10px; padding: 12px 14px; }
+.meta { color: var(--muted); font-size: .82rem; }
+.bal { font-weight: 700; margin-top: 2px; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.results { list-style: none; margin: 0; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); }
+.results button { width: 100%; text-align: left; background: transparent; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; font: inherit; }
+.results button:hover { background: #f0f7f3; }
+.results span { color: var(--muted); font-size: .8rem; }
+.none { color: var(--muted); }

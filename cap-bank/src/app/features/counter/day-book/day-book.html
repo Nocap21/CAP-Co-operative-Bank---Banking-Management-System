@@ -1,0 +1,17 @@
+<app-page-header title="Day Book" subtitle="Every ledger entry in the selected period" />
+
+<section class="grid cols-3">
+  <app-stat-card icon="⬇" label="Total credits" [value]="(credits() | currency: 'INR') ?? ''" />
+  <app-stat-card icon="⬆" tone="amber" label="Total debits" [value]="(debits() | currency: 'INR') ?? ''" />
+  <app-stat-card icon="🧾" tone="blue" label="Entries" [value]="rows().length" />
+</section>
+
+<app-data-table [columns]="columns" [rows]="rows()" [pageSize]="15" exportName="day-book">
+  <div toolbar class="filters">
+    <label>From <input type="date" [value]="from()" (change)="from.set($any($event.target).value)" /></label>
+    <label>To <input type="date" [value]="to()" (change)="to.set($any($event.target).value)" /></label>
+    <select [value]="type()" (change)="type.set($any($event.target).value)" aria-label="Transaction type">
+      @for (t of types; track t) { <option [value]="t">{{ t.replace('_', ' ') }}</option> }
+    </select>
+  </div>
+</app-data-table>

@@ -1,0 +1,22 @@
+<div class="receipt printable">
+  <div class="head">
+    <strong>{{ settings().bankName }}</strong>
+    <span>{{ settings().branch }} · IFSC {{ settings().ifsc }}</span>
+    <h3>Transaction Receipt</h3>
+  </div>
+  <dl>
+    <dt>Reference</dt><dd>{{ txn().ref }}</dd>
+    <dt>Date</dt><dd>{{ txn().date | date: 'dd MMM yyyy, HH:mm' }}</dd>
+    <dt>Account holder</dt><dd>{{ holder() }}</dd>
+    <dt>Account no.</dt><dd>{{ txn().accountNo }}</dd>
+    <dt>Type</dt><dd>{{ txn().type.replace('_', ' ') }} ({{ txn().direction }})</dd>
+    <dt>Amount</dt><dd class="amt">{{ txn().amount | currency: 'INR' }}</dd>
+    <dt>Balance after</dt><dd>{{ txn().balanceAfter | currency: 'INR' }}</dd>
+    <dt>Narration</dt><dd>{{ txn().narration }}</dd>
+    <dt>Processed by</dt><dd>{{ txn().staffName }}</dd>
+  </dl>
+  <p class="foot">Computer generated receipt. Thank you for banking with us.</p>
+</div>
+<div class="actions">
+  <button type="button" class="btn ghost" (click)="print()">🖨 Print receipt</button>
+</div>

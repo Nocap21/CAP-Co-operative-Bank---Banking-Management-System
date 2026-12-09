@@ -1,0 +1,41 @@
+<app-page-header title="New fixed deposit" subtitle="The principal is debited from the member's account" />
+
+<div class="grid cols-2">
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+      <app-form-field class="full" label="Member" [required]="true" [error]="err(form.controls.memberId)">
+        <select formControlName="memberId">
+          <option value="">Select member…</option>
+          @for (m of members.active(); track m.id) { <option [value]="m.id">{{ m.name }} ({{ m.memberNo }})</option> }
+        </select>
+      </app-form-field>
+      <app-form-field class="full" label="Debit account" [required]="true" [error]="err(form.controls.accountId)">
+        <select formControlName="accountId">
+          <option value="">Select account…</option>
+          @for (a of accounts(); track a.id) { <option [value]="a.id">{{ a.accountNo }} · {{ a.type }} ({{ a.balance | currency: 'INR' : 'symbol' : '1.0-0' }})</option> }
+        </select>
+      </app-form-field>
+      <app-form-field label="Principal (₹)" [required]="true" [error]="err(form.controls.principal, { min: 'Minimum ₹5,000.' })">
+        <input type="number" formControlName="principal" />
+      </app-form-field>
+      <app-form-field label="Tenure (months)" [required]="true" [error]="err(form.controls.tenureMonths, { min: 'Minimum 6 months.', max: 'Maximum 120 months.' })">
+        <input type="number" formControlName="tenureMonths" />
+      </app-form-field>
+    </div>
+    @if (error()) { <div class="alert error">{{ error() }}</div> }
+    <div class="row actions">
+      <button class="btn" type="submit">Open deposit</button>
+      <a class="btn ghost" routerLink="/deposits">Cancel</a>
+    </div>
+  </form>
+
+  <div class="card preview">
+    <h2>Returns preview</h2>
+    <span class="muted">Interest rate</span>
+    <div class="big">{{ rate() }}% p.a.</div>
+    <dl class="kv">
+      <dt>Maturity value</dt><dd><strong>{{ maturity() | currency: 'INR' }}</strong></dd>
+      <dt>Interest earned</dt><dd>{{ maturity() - (+form.controls.principal.value || 0) | currency: 'INR' }}</dd>
+    </dl>
+  </div>
+</div>

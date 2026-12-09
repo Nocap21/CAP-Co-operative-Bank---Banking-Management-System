@@ -1,0 +1,8 @@
+<div class="empty">
+  <span class="icon" aria-hidden="true">{{ icon() }}</span>
+  <h3>{{ title() }}</h3>
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+  <div class="actions"><ng-content /></div>
+</div>

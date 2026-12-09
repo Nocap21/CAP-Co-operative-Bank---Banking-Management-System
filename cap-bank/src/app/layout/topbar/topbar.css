@@ -1,0 +1,14 @@
+.bar { display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.burger { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 1.1rem; padding: 4px 10px; cursor: pointer; }
+.date { color: var(--muted); font-size: .88rem; flex: 1; }
+.user { display: flex; align-items: center; gap: 10px; }
+.who { display: flex; flex-direction: column; text-align: right; line-height: 1.2; }
+.who small { color: var(--muted); }
+.form { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 900px) {
+  .burger { display: block; }
+  .bar { padding: 10px 14px; }
+  .date { display: none; }
+  .user { margin-left: auto; }
+  .who { display: none; }
+}

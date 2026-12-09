@@ -1,0 +1,64 @@
+<app-page-header [title]="isEdit() ? 'Edit member' : 'Register new member'" subtitle="KYC details are required by regulation" />
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <section class="card">
+    <h2>Personal details</h2>
+    <div class="form-grid">
+      <app-form-field label="Full name" [required]="true" [error]="err(form.controls.name)">
+        <input type="text" formControlName="name" />
+      </app-form-field>
+      <app-form-field label="Date of birth" [required]="true" [error]="err(form.controls.dob, { adult: 'Member must be at least 18 years old.' })">
+        <input type="date" formControlName="dob" [max]="maxDob" />
+      </app-form-field>
+      <app-form-field label="Gender" [required]="true">
+        <select formControlName="gender">
+          @for (g of genders; track g) { <option [value]="g">{{ g }}</option> }
+        </select>
+      </app-form-field>
+      <app-form-field label="Mobile number" [required]="true" [error]="err(form.controls.phone, { pattern: 'Enter a valid 10 digit mobile number.' })">
+        <input type="tel" formControlName="phone" maxlength="10" />
+      </app-form-field>
+      <app-form-field label="Email" [error]="err(form.controls.email)">
+        <input type="email" formControlName="email" />
+      </app-form-field>
+      <app-form-field class="full" label="Address" [required]="true" [error]="err(form.controls.address)">
+        <textarea formControlName="address"></textarea>
+      </app-form-field>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>KYC</h2>
+    <div class="form-grid">
+      <app-form-field label="ID proof type" [required]="true">
+        <select formControlName="idType">
+          @for (t of idTypes; track t) { <option [value]="t">{{ t }}</option> }
+        </select>
+      </app-form-field>
+      <app-form-field label="ID number" [required]="true" [error]="err(form.controls.idNumber, { idFormat: form.controls.idNumber.errors?.['idFormat'] })">
+        <input type="text" formControlName="idNumber" />
+      </app-form-field>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Nominee &amp; share capital</h2>
+    <div class="form-grid">
+      <app-form-field label="Nominee name" [required]="true" [error]="err(form.controls.nomineeName)">
+        <input type="text" formControlName="nomineeName" />
+      </app-form-field>
+      <app-form-field label="Relationship" [required]="true" [error]="err(form.controls.nomineeRelation)">
+        <input type="text" formControlName="nomineeRelation" placeholder="Spouse, Son, Father…" />
+      </app-form-field>
+      <app-form-field label="Share capital (₹)" [required]="true" hint="Minimum ₹100. Cannot be edited later." [error]="err(form.controls.shareCapital)">
+        <input type="number" formControlName="shareCapital" min="100" />
+      </app-form-field>
+    </div>
+  </section>
+
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+  <div class="row">
+    <button class="btn" type="submit">{{ isEdit() ? 'Save changes' : 'Register member' }}</button>
+    <a class="btn ghost" [routerLink]="isEdit() ? ['/members', id()] : ['/members']">Cancel</a>
+  </div>
+</form>

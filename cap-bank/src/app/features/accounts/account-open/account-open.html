@@ -1,0 +1,38 @@
+<app-page-header title="Open account" subtitle="Create a new account for an existing member" />
+
+<form class="card narrow" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="form-grid">
+    <app-form-field class="full" label="Member" [required]="true" [error]="err(form.controls.memberId)">
+      <select formControlName="memberId">
+        <option value="">Select member…</option>
+        @for (m of members.active(); track m.id) {
+          <option [value]="m.id">{{ m.name }} ({{ m.memberNo }})</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field class="full" label="Account type" [required]="true">
+      <select formControlName="type">
+        @for (t of types; track t) { <option [value]="t">{{ typeLabel[t] }}</option> }
+      </select>
+    </app-form-field>
+
+    @if (isRd()) {
+      <app-form-field label="Monthly installment (₹)" [required]="true" hint="Minimum ₹100">
+        <input type="number" formControlName="rdInstallment" min="100" />
+      </app-form-field>
+    }
+
+    <app-form-field label="Opening deposit (₹)" [required]="true"
+      [hint]="isRd() ? 'Must cover the first installment' : 'Minimum ' + (minimum() | currency: 'INR' : 'symbol' : '1.0-0')"
+      [error]="err(form.controls.opening)">
+      <input type="number" formControlName="opening" min="0" />
+    </app-form-field>
+  </div>
+
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+  <div class="row actions">
+    <button class="btn" type="submit">Open account</button>
+    <a class="btn ghost" routerLink="/accounts">Cancel</a>
+  </div>
+</form>

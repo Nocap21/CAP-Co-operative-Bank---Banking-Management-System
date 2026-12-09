@@ -1,0 +1,5 @@
+.plain { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.plain th { text-align: left; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 0; }
+.plain td { padding: 9px 0; border-top: 1px solid var(--border); }
+.r { text-align: right !important; }
+.sum td { font-weight: 700; }

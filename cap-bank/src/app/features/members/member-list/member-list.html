@@ -1,0 +1,11 @@
+<app-page-header title="Members" subtitle="Registered members of the co-operative bank">
+  <a class="btn" routerLink="/members/new">+ Register member</a>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="rows()" [clickable]="true" exportName="members" (rowClick)="open($event)">
+  <div toolbar class="chips">
+    @for (f of filters; track f) {
+      <button type="button" class="chip-btn" [class.active]="filter() === f" (click)="filter.set(f)">{{ f }}</button>
+    }
+  </div>
+</app-data-table>

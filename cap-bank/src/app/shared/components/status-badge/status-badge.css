@@ -1,0 +1,6 @@
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; background: #e9ecf1; color: #4b5563; }
+[data-tone='green'] { background: #dff3e9; color: #0d6b4b; }
+[data-tone='blue'] { background: #dfeafb; color: #1d4f9c; }
+[data-tone='amber'] { background: #fcefcf; color: #8a5a00; }
+[data-tone='red'] { background: #fbe1de; color: #a3271d; }
+[data-tone='purple'] { background: #ece2fa; color: #5b32a1; }

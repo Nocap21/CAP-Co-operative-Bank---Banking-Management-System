@@ -1,0 +1,54 @@
+<app-page-header title="Dashboard" [subtitle]="settings().bankName + ' · ' + settings().branch">
+  <a class="btn" routerLink="/counter">New transaction</a>
+  <a class="btn ghost" routerLink="/members/new">Register member</a>
+</app-page-header>
+
+<section class="grid cols-4">
+  <app-stat-card icon="👥" label="Active members" [value]="activeMembers()" [hint]="activeAccounts() + ' active accounts'" />
+  <app-stat-card icon="💰" tone="blue" label="Total deposits" [value]="(totalDeposits() | currency: 'INR' : 'symbol' : '1.0-0') ?? ''" hint="Accounts + fixed deposits" />
+  <app-stat-card icon="📄" tone="amber" label="Loans outstanding" [value]="(loanOutstanding() | currency: 'INR' : 'symbol' : '1.0-0') ?? ''" [hint]="overdueCount() + ' overdue installments'" />
+  <app-stat-card icon="🔔" tone="purple" label="Pending approvals" [value]="pending().length" hint="Loan applications" />
+</section>
+
+<section class="grid cols-2">
+  <div class="card">
+    <h2>Counter activity · last 7 days</h2>
+    <app-mini-chart [labels]="chart().labels" [series]="chart().series" />
+  </div>
+
+  <div class="card">
+    <h2>Loan portfolio</h2>
+    <table class="plain">
+      <thead><tr><th>Type</th><th class="r">Active</th><th class="r">Outstanding</th></tr></thead>
+      <tbody>
+        @for (p of portfolio(); track p.type) {
+          <tr>
+            <td>{{ typeLabel[p.type] }}</td>
+            <td class="r">{{ p.count }}</td>
+            <td class="r">{{ p.outstanding | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (auth.isSupervisor() && pending().length) {
+  <section class="card">
+    <h2>Loan applications awaiting your decision</h2>
+    @for (l of pending(); track l.id) {
+      <div class="pending-row">
+        <div>
+          <strong>{{ l.loanNo }}</strong> · {{ memberName(l.memberId) }}
+          <div class="muted">{{ typeLabel[l.type] }} · {{ l.principal | currency: 'INR' : 'symbol' : '1.0-0' }} · {{ l.tenureMonths }} months</div>
+        </div>
+        <button type="button" class="btn small" (click)="open(l.id)">Review</button>
+      </div>
+    }
+  </section>
+}
+
+<section>
+  <div class="row between"><h2>Recent transactions</h2><span class="muted">{{ todayTxns().length }} today</span></div>
+  <app-data-table [columns]="columns" [rows]="recent()" [pageSize]="8" [searchable]="false" />
+</section>

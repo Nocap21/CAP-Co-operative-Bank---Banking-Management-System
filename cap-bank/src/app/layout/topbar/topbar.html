@@ -1,0 +1,27 @@
+<header class="bar">
+  <button type="button" class="burger" aria-label="Open menu" (click)="menu.emit()">☰</button>
+  <span class="date">{{ today.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
+  @if (auth.currentStaff(); as s) {
+    <div class="user">
+      <div class="who">
+        <strong>{{ s.name }}</strong>
+        <small>{{ roleLabel[s.role] }}</small>
+      </div>
+      <button type="button" class="btn small ghost" (click)="pwOpen.set(true)">Password</button>
+      <button type="button" class="btn small" (click)="auth.logout()">Logout</button>
+    </div>
+  }
+</header>
+
+<app-modal [open]="pwOpen()" title="Change password" (closed)="pwOpen.set(false)">
+  <div class="form">
+    <app-form-field label="Current password"><input #cur type="password" autocomplete="current-password" /></app-form-field>
+    <app-form-field label="New password" hint="At least 8 characters"><input #nw type="password" autocomplete="new-password" /></app-form-field>
+    <app-form-field label="Confirm new password"><input #cf type="password" autocomplete="new-password" /></app-form-field>
+    @if (pwError()) { <div class="alert error">{{ pwError() }}</div> }
+  </div>
+  <ng-container footer>
+    <button type="button" class="btn ghost" (click)="pwOpen.set(false)">Cancel</button>
+    <button type="button" class="btn" (click)="changePassword(cur.value, nw.value, cf.value)">Update password</button>
+  </ng-container>
+</app-modal>

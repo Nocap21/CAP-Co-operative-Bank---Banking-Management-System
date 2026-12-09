@@ -1,0 +1,5 @@
+.balance { display: flex; flex-direction: column; justify-content: center; }
+.head { margin: 8px 0 10px; }
+.head h2 { margin: 0; font-size: 1.05rem; }
+.print-head { display: none; padding: 0 0 10px; }
+@media print { .print-head { display: block; } }

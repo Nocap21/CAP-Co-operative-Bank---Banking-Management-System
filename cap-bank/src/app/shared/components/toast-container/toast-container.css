@@ -1,0 +1,5 @@
+.stack { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 100; max-width: min(380px, calc(100vw - 32px)); }
+.toast { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); background: #2b3a36; font-size: .9rem; }
+.toast[data-kind='success'] { background: #0f6b4f; }
+.toast[data-kind='error'] { background: #b3261e; }
+button { border: 0; background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; line-height: 1; }

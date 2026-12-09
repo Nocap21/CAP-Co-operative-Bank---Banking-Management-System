@@ -1,0 +1,77 @@
+@if (loan(); as l) {
+  <app-page-header [title]="l.loanNo" [subtitle]="typeLabel[l.type] + ' · applied ' + (l.appliedOn | date: 'dd MMM yyyy')">
+    <app-status-badge [value]="l.status" />
+    @if (l.status === 'PENDING' && auth.isSupervisor()) {
+      <button type="button" class="btn" (click)="startDecision('approve')">Approve</button>
+      <button type="button" class="btn outline-danger" (click)="startDecision('reject')">Reject</button>
+    }
+    @if (l.status === 'APPROVED' && auth.isSupervisor()) {
+      <button type="button" class="btn accent" (click)="disburse()">Disburse</button>
+    }
+    @if (l.status === 'ACTIVE') {
+      <button type="button" class="btn" (click)="collect()">Collect EMI</button>
+    }
+  </app-page-header>
+
+  @if (l.status === 'PENDING' && !auth.isSupervisor()) {
+    <div class="alert info">Waiting for a Branch Manager or Administrator to approve this application.</div>
+  }
+
+  @if (l.status === 'ACTIVE' || l.status === 'CLOSED') {
+    <section class="grid cols-4">
+      <app-stat-card icon="💳" tone="blue" label="Outstanding principal" [value]="(outstanding() | currency: 'INR' : 'symbol' : '1.0-0') ?? ''" />
+      <app-stat-card icon="✅" label="Installments paid" [value]="paidCount() + ' / ' + l.tenureMonths" />
+      <app-stat-card icon="📅" tone="amber" label="Next due" [value]="next() ? (next()!.dueDate | date: 'dd MMM yyyy') ?? '' : 'Completed'" [hint]="next() ? ((next()!.emi | currency: 'INR') ?? '') : ''" />
+      <app-stat-card icon="⚠" tone="red" label="Overdue installments" [value]="overdueCount()" />
+    </section>
+  }
+
+  <section class="grid cols-2">
+    <div class="card">
+      <h2>Loan terms</h2>
+      <dl class="kv">
+        <dt>Principal</dt><dd>{{ l.principal | currency: 'INR' }}</dd>
+        <dt>Interest rate</dt><dd>{{ l.rate }}% per year (reducing)</dd>
+        <dt>Tenure</dt><dd>{{ l.tenureMonths }} months</dd>
+        <dt>Monthly EMI</dt><dd><strong>{{ l.emi | currency: 'INR' }}</strong></dd>
+        <dt>Purpose</dt><dd>{{ l.purpose }}</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>Borrower &amp; decision</h2>
+      <dl class="kv">
+        <dt>Member</dt>
+        <dd>@if (member(); as m) { <a [routerLink]="['/members', m.id]">{{ m.name }}</a> ({{ m.memberNo }}) }</dd>
+        <dt>Account</dt>
+        <dd>@if (account(); as a) { <a [routerLink]="['/accounts', a.id]">{{ a.accountNo }}</a> }</dd>
+        @if (l.decidedBy) {
+          <dt>Decided by</dt><dd>{{ l.decidedBy }} on {{ l.decidedOn | date: 'dd MMM yyyy' }}</dd>
+        }
+        @if (l.remarks) { <dt>Remarks</dt><dd>{{ l.remarks }}</dd> }
+        @if (l.disbursedOn) { <dt>Disbursed</dt><dd>{{ l.disbursedOn | date: 'dd MMM yyyy' }}</dd> }
+      </dl>
+    </div>
+  </section>
+
+  @if (l.schedule.length) {
+    <h2>Repayment schedule</h2>
+    <app-data-table [columns]="columns" [rows]="l.schedule" [pageSize]="12" [searchable]="false" exportName="schedule-{{ l.loanNo }}" />
+  }
+
+  <app-modal [open]="!!decision()" [title]="decision() === 'approve' ? 'Approve loan' : 'Reject loan'" (closed)="decision.set(null)">
+    <label class="remark">Remarks {{ decision() === 'reject' ? '(required)' : '(optional)' }}
+      <textarea [value]="remarks()" (input)="remarks.set($any($event.target).value)"></textarea>
+    </label>
+    @if (decisionError()) { <div class="alert error">{{ decisionError() }}</div> }
+    <ng-container footer>
+      <button type="button" class="btn ghost" (click)="decision.set(null)">Cancel</button>
+      <button type="button" class="btn" [class.danger]="decision() === 'reject'" (click)="confirmDecision()">
+        {{ decision() === 'approve' ? 'Approve' : 'Reject' }}
+      </button>
+    </ng-container>
+  </app-modal>
+} @else {
+  <app-empty-state icon="🔍" title="Loan not found">
+    <a class="btn" routerLink="/loans">Back to loans</a>
+  </app-empty-state>
+}

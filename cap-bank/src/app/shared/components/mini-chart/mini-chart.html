@@ -1,0 +1,17 @@
+<div class="legend">
+  @for (s of series(); track s.name) {
+    <span><i [style.background]="s.color"></i>{{ s.name }}</span>
+  }
+</div>
+<div class="chart" role="img" aria-label="Bar chart">
+  @for (l of labels(); track $index; let i = $index) {
+    <div class="group">
+      <div class="bars">
+        @for (s of series(); track s.name) {
+          <div class="bar" [style.height.%]="pct(s.values[i] ?? 0)" [style.background]="s.color" [title]="s.name + ': ₹' + (s.values[i] ?? 0)"></div>
+        }
+      </div>
+      <span class="lab">{{ l }}</span>
+    </div>
+  }
+</div>
